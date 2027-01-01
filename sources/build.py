@@ -93,7 +93,6 @@ for font in IMPORT.glob("*.ttf"):
             sourceTTF["OS/2"].panose.bWeight = 7
             sourceTTF["name"].setName(str(sourceTTF["name"].getName(1,3,1,platformID)).replace(" Heavy",""),1,3,1,platformID)
             sourceTTF["name"].setName("Bold",2,3,1,platformID)
-            sourceTTF["name"].setName(str(sourceTTF["name"].getName(3,3,1,platformID)).replace("Heavy","Bold"),3,3,1,platformID)
             sourceTTF["name"].setName(str(sourceTTF["name"].getName(4,3,1,platformID)).replace("Heavy","Bold"),4,3,1,platformID)
             sourceTTF["name"].setName(str(sourceTTF["name"].getName(1,3,1,1033)).replace("BIZ ","BIZ")+"-Bold",6,3,1,platformID)
             if platformID != 1041:
@@ -103,6 +102,12 @@ for font in IMPORT.glob("*.ttf"):
 
         else:
             sourceTTF["name"].setName(str(sourceTTF["name"].getName(1,3,1,1033)).replace("BIZ ","BIZ")+"-Regular",6,3,1,platformID)
+
+        # Keep the source version and vendor, but use the final PostScript
+        # name for the unique identifier in both languages.
+        uniqueID = str(sourceTTF["name"].getName(3,3,1,platformID))
+        postScriptName = str(sourceTTF["name"].getName(6,3,1,1033))
+        sourceTTF["name"].setName(uniqueID.rsplit(";", 1)[0] + ";" + postScriptName,3,3,1,platformID)
 
         if platformID == 1033:        
             sourceTTF["name"].setName(name+" is a trademark of Morisawa Inc.",7,3,1,platformID)
